@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Currease by Caril Co. — Our story, values, retort technology and the team behind Kerala's finest curry bases." />
+  <title>About Us — Currease by Caril Co.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="assets/images/ui/favicon.svg" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/cart.css" />
+  <link rel="stylesheet" href="css/about.css" />
+</head>
+<body>
+
+  <!-- Navbar (inlined) -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="Currease — Home">
+        <div class="navbar__logo-mark">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" stroke="var(--gold)" stroke-width="1.5" fill="none" opacity="0.3"/>
+            <path d="M22 10.5C22 10.5 19.5 9 16 9C11.134 9 7 13.134 7 18C7 22.866 11.134 27 16 27C19.5 27 22 25.5 22 25.5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M16 14C16 14 14 15.5 14 17.5C14 19.433 15.343 21 16 21C16.657 21 18 19.433 18 17.5C18 16 17 14.5 17 14.5C17 14.5 17.5 16 16.5 17C15.9 17.6 15.5 18.2 16 19C16.5 18.2 16.1 17.6 15.5 17C16.2 16.3 16 14 16 14Z" fill="var(--gold)"/>
+          </svg>
+        </div>
+        <div class="navbar__logo-text">
+          <span class="navbar__logo-brand">Currease</span>
+          <span class="navbar__logo-sub">by Caril Co.</span>
+        </div>
+      </a>
+      <nav class="navbar__nav" role="navigation" aria-label="Main navigation">
+        <ul class="navbar__links" role="list">
+          <li><a href="index.html"     class="navbar__link" data-page="index">Home</a></li>
+          <li><a href="shop.html"      class="navbar__link" data-page="shop">Shop</a></li>
+          <li><a href="about.html"     class="navbar__link" data-page="about">About</a></li>
+          <li><a href="our-story.html" class="navbar__link" data-page="our-story">Our Story</a></li>
+          <li><a href="recipes.html"   class="navbar__link" data-page="recipes">Recipes</a></li>
+          <li><a href="bundles.html"   class="navbar__link" data-page="bundles">Bundles</a></li>
+          <li><a href="contact.html"   class="navbar__link" data-page="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="navbar__actions">
+        <button class="navbar__cart-btn" id="navbar-cart-btn" aria-label="Open cart (0 items)" aria-haspopup="true" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="navbar__cart-badge" id="cart-badge" aria-hidden="true">0</span>
+        </button>
+        <button class="navbar__hamburger" id="navbar-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Navigation menu" aria-modal="true" aria-hidden="true">
+    <div class="mobile-menu__header">
+      <a href="index.html" class="navbar__logo" aria-label="Currease — Home">
+        <div class="navbar__logo-mark"><svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="var(--gold)" stroke-width="1.5" fill="none" opacity="0.3"/><path d="M22 10.5C22 10.5 19.5 9 16 9C11.134 9 7 13.134 7 18C7 22.866 11.134 27 16 27C19.5 27 22 25.5 22 25.5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M16 14C16 14 14 15.5 14 17.5C14 19.433 15.343 21 16 21C16.657 21 18 19.433 18 17.5C18 16 17 14.5 17 14.5C17 14.5 17.5 16 16.5 17C15.9 17.6 15.5 18.2 16 19C16.5 18.2 16.1 17.6 15.5 17C16.2 16.3 16 14 16 14Z" fill="var(--gold)"/></svg></div>
+        <div class="navbar__logo-text"><span class="navbar__logo-brand">Currease</span><span class="navbar__logo-sub">by Caril Co.</span></div>
+      </a>
+      <button class="mobile-menu__close" id="mobile-menu-close" aria-label="Close navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu__nav" aria-label="Mobile navigation">
+      <ul class="mobile-menu__links" role="list">
+        <li><a href="index.html"     class="mobile-menu__link" data-page="index">Home</a></li>
+        <li><a href="shop.html"      class="mobile-menu__link" data-page="shop">Shop</a></li>
+        <li><a href="about.html"     class="mobile-menu__link" data-page="about">About</a></li>
+        <li><a href="our-story.html" class="mobile-menu__link" data-page="our-story">Our Story</a></li>
+        <li><a href="recipes.html"   class="mobile-menu__link" data-page="recipes">Recipes</a></li>
+        <li><a href="bundles.html"   class="mobile-menu__link" data-page="bundles">Bundles</a></li>
+        <li><a href="contact.html"   class="mobile-menu__link" data-page="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-menu__footer">
+      <p class="mobile-menu__tagline">It's Easy, It's Retorted, It's Currease.</p>
+      <a href="shop.html" class="btn btn-primary btn-sm mobile-menu__cta">Shop Now</a>
+    </div>
+  </div>
+  <div class="mobile-menu__backdrop" id="mobile-menu-backdrop" aria-hidden="true"></div>
+  <div class="navbar-spacer" aria-hidden="true"></div>
+
+  <main id="main-content" role="main">
+
+    <!-- ══════════════════════════════════════════════════════
+         § 1  HERO
+         ══════════════════════════════════════════════════════ -->
+    <section class="about-hero" aria-labelledby="about-hero-heading">
+      <div class="about-hero__bg" aria-hidden="true"></div>
+      <div class="container about-hero__container">
+        <div class="about-hero__content">
+          <span class="eyebrow anim-fade-up">Caril Co., Kochi</span>
+          <h1 class="about-hero__heading anim-fade-up" id="about-hero-heading"
+              style="animation-delay:0.15s">
+            Built on three words.<br>
+            <em class="text-gold">Health. Hygiene. Happiness.</em>
+          </h1>
+          <p class="about-hero__sub anim-fade-up" style="animation-delay:0.3s">
+            Currease is not just a product — it's our answer to the question every
+            busy Kerala household has been asking: why can't real flavour be effortless?
+          </p>
+        </div>
+        <div class="about-hero__accent" aria-hidden="true">
+          <div class="about-hero__accent-ring about-hero__accent-ring--1"></div>
+          <div class="about-hero__accent-ring about-hero__accent-ring--2"></div>
+          <span class="about-hero__accent-text">Est. Kochi, Kerala</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         § 2  BRAND STORY
+         ══════════════════════════════════════════════════════ -->
+    <section class="section brand-story" aria-labelledby="brand-story-heading">
+      <div class="container">
+        <div class="brand-story__grid">
+
+          <div class="brand-story__text reveal">
+            <span class="eyebrow">Who we are</span>
+            <h2 class="heading-1" id="brand-story-heading">
+              Kerala's flavour,<br>freed from the kitchen.
+            </h2>
+            <div class="divider"></div>
+            <p>
+              Caril Co. was founded in Kochi by a team of food technologists and Kerala
+              cuisine enthusiasts who refused to believe that convenience had to mean
+              compromise. We grew up eating food that took hours — and we wanted to give
+              that same food to people who no longer have hours to spare.
+            </p>
+            <p>
+              Currease is our flagship line of retort-processed Kerala curry bases.
+              Each recipe was developed over months of testing — iterating on spice
+              ratios, cooking sequences, and oil temperatures until the result tasted
+              indistinguishable from something cooked fresh in a Kerala kitchen.
+            </p>
+            <p>
+              We operate out of our own food-grade facility in North Kalamassery, Kochi —
+              FSSAI-licensed, retort-equipped, and staffed by people who take extraordinary
+              pride in what goes into every pouch.
+            </p>
+            <div class="brand-story__tags" aria-label="Key facts">
+              <span class="brand-tag">FSSAI Licensed</span>
+              <span class="brand-tag">Made in Kochi</span>
+              <span class="brand-tag">No Preservatives</span>
+              <span class="brand-tag">Retort Processed</span>
+            </div>
+          </div>
+
+          <div class="brand-story__visual reveal reveal-delay-2">
+            <div class="brand-story__image-frame">
+              <img
+                src="assets/images/ui/about-factory.jpg"
+                alt="Currease production facility in Kochi"
+                width="560"
+                height="640"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <div class="brand-story__image-overlay" aria-hidden="true">
+                <blockquote class="brand-story__quote">
+                  "Real Kerala flavour shouldn't require a three-hour head start."
+                </blockquote>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         § 3  3H VALUES
+         ══════════════════════════════════════════════════════ -->
+    <section class="section about-values" aria-labelledby="values-heading">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="eyebrow">What drives us</span>
+          <h2 class="heading-1" id="values-heading">The Three H's</h2>
+          <div class="divider divider--center"></div>
+          <p>Every decision at Caril Co. is measured against three non-negotiables.</p>
+        </div>
+
+        <div class="about-values__grid">
+
+          <article class="about-value-card reveal reveal-delay-1" aria-label="Health">
+            <div class="about-value-card__num" aria-hidden="true">H1</div>
+            <div class="about-value-card__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </div>
+            <h3 class="about-value-card__title">Health</h3>
+            <p class="about-value-card__text">
+              No artificial preservatives. No synthetic colours. No flavour enhancers.
+              Our retort process achieves sterilisation through heat and pressure alone —
+              the same science used in medical-grade food storage. What you eat is exactly
+              what we cooked.
+            </p>
+          </article>
+
+          <article class="about-value-card about-value-card--featured reveal reveal-delay-2" aria-label="Hygiene">
+            <div class="about-value-card__num" aria-hidden="true">H2</div>
+            <div class="about-value-card__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3 class="about-value-card__title">Hygiene</h3>
+            <p class="about-value-card__text">
+              Our Kochi facility maintains pharmaceutical-grade cleanliness standards.
+              Every batch is lab-tested for microbial safety before dispatch. The retort
+              chamber operates at 121°C — eliminating every pathogen including
+              heat-resistant spores. No cold chain required.
+            </p>
+          </article>
+
+          <article class="about-value-card reveal reveal-delay-3" aria-label="Happiness">
+            <div class="about-value-card__num" aria-hidden="true">H3</div>
+            <div class="about-value-card__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                <line x1="9" y1="9" x2="9.01" y2="9"/>
+                <line x1="15" y1="9" x2="15.01" y2="9"/>
+              </svg>
+            </div>
+            <h3 class="about-value-card__title">Happiness</h3>
+            <p class="about-value-card__text">
+              A Kerala meal is an act of love. We believe busy schedules shouldn't stop
+              people from experiencing that love — whether you're in Kochi or Calgary.
+              Currease exists to make the happiest meals accessible to everyone, every day.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         § 4  RETORT PROCESS — VERTICAL TIMELINE
+         ══════════════════════════════════════════════════════ -->
+    <section class="section about-retort" aria-labelledby="retort-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">The science</span>
+          <h2 class="heading-1" id="retort-heading">
+            How retort processing<br>
+            <em class="text-gold">works.</em>
+          </h2>
+          <div class="divider"></div>
+          <p style="max-width:52ch">
+            The same technology that keeps food safe for astronauts in space — applied
+            to Kerala's most beloved recipes, in our Kochi facility.
+          </p>
+        </div>
+
+        <div class="retort-timeline">
+          <div class="retort-timeline__line" aria-hidden="true"></div>
+
+          <div class="retort-timeline__item reveal reveal-delay-1">
+            <div class="retort-timeline__marker" aria-hidden="true">
+              <span>01</span>
+            </div>
+            <div class="retort-timeline__card">
+              <h3>Fresh Ingredient Sourcing</h3>
+              <p>
+                Whole spices, fresh onions, coconut oil, and produce are sourced daily
+                from Kerala's local markets. Nothing is pre-mixed or pre-ground beyond
+                what a home cook would do.
+              </p>
+            </div>
+          </div>
+
+          <div class="retort-timeline__item retort-timeline__item--right reveal reveal-delay-2">
+            <div class="retort-timeline__marker" aria-hidden="true">
+              <span>02</span>
+            </div>
+            <div class="retort-timeline__card">
+              <h3>Traditional Cooking</h3>
+              <p>
+                Each base is cooked using the authentic method — tempering whole spices
+                in coconut oil, slow-caramelising onions, and building flavour in the
+                exact sequence a Kerala grandmother would follow.
+              </p>
+            </div>
+          </div>
+
+          <div class="retort-timeline__item reveal reveal-delay-1">
+            <div class="retort-timeline__marker" aria-hidden="true">
+              <span>03</span>
+            </div>
+            <div class="retort-timeline__card">
+              <h3>Hot-Fill &amp; Hermetic Seal</h3>
+              <p>
+                The freshly cooked base is filled into food-grade laminate pouches while
+                still at cooking temperature, then hermetically sealed to lock in flavour
+                and prevent any contamination.
+              </p>
+            </div>
+          </div>
+
+          <div class="retort-timeline__item retort-timeline__item--right reveal reveal-delay-2">
+            <div class="retort-timeline__marker" aria-hidden="true">
+              <span>04</span>
+            </div>
+            <div class="retort-timeline__card">
+              <h3>Pressure-Heat Sterilisation</h3>
+              <p>
+                Sealed pouches enter a commercial retort chamber. At 121°C under controlled
+                pressure, every pathogen and spoilage organism is eliminated — without a
+                single preservative.
+              </p>
+            </div>
+          </div>
+
+          <div class="retort-timeline__item reveal reveal-delay-1">
+            <div class="retort-timeline__marker" aria-hidden="true">
+              <span>05</span>
+            </div>
+            <div class="retort-timeline__card">
+              <h3>Quality Testing &amp; Dispatch</h3>
+              <p>
+                Every batch undergoes pressure integrity testing and third-party lab
+                certification before leaving our facility. The result: 18 months of
+                shelf life, zero cold chain, zero compromise.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         § 5  TEAM
+         ══════════════════════════════════════════════════════ -->
+    <section class="section about-team" aria-labelledby="team-heading">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="eyebrow">The people</span>
+          <h2 class="heading-1" id="team-heading">Behind every pouch</h2>
+          <div class="divider divider--center"></div>
+          <p>A small team with an obsessive focus on authentic Kerala flavour.</p>
+        </div>
+
+        <div class="team-grid">
+
+          <article class="team-card reveal reveal-delay-1">
+            <div class="team-card__avatar" aria-hidden="true">
+              <img
+                src="assets/images/ui/team-1.jpg"
+                alt="Founder, Caril Co."
+                width="120"
+                height="120"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <div class="team-card__avatar-fallback" aria-hidden="true">AK</div>
+            </div>
+            <div class="team-card__body">
+              <h3 class="team-card__name">Arun Krishnan</h3>
+              <span class="team-card__role">Founder &amp; CEO</span>
+              <p class="team-card__bio">
+                Food technologist by training, Keralite by blood. Arun spent seven years
+                in food R&D before founding Caril Co. with one mission: make Kerala's
+                flavour shelf-stable without sacrificing a single gram of authenticity.
+              </p>
+            </div>
+          </article>
+
+          <article class="team-card reveal reveal-delay-2">
+            <div class="team-card__avatar" aria-hidden="true">
+              <img
+                src="assets/images/ui/team-2.jpg"
+                alt="Head of Food Science, Caril Co."
+                width="120"
+                height="120"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <div class="team-card__avatar-fallback" aria-hidden="true">PM</div>
+            </div>
+            <div class="team-card__body">
+              <h3 class="team-card__name">Priya Menon</h3>
+              <span class="team-card__role">Head of Food Science</span>
+              <p class="team-card__bio">
+                Priya leads all recipe development and retort process optimisation at
+                Caril Co. Her obsession: achieving the precise flavour profile of a
+                dish cooked for three hours — inside a 15-minute pouch.
+              </p>
+            </div>
+          </article>
+
+          <article class="team-card reveal reveal-delay-3">
+            <div class="team-card__avatar" aria-hidden="true">
+              <img
+                src="assets/images/ui/team-3.jpg"
+                alt="Head of Operations, Caril Co."
+                width="120"
+                height="120"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <div class="team-card__avatar-fallback" aria-hidden="true">SN</div>
+            </div>
+            <div class="team-card__body">
+              <h3 class="team-card__name">Santhosh Nair</h3>
+              <span class="team-card__role">Head of Operations</span>
+              <p class="team-card__bio">
+                Santhosh ensures every batch that leaves North Kalamassery meets our
+                exacting standards. From sourcing to dispatch, he runs the systems that
+                turn great recipes into reliable products.
+              </p>
+            </div>
+          </article>
+
+          <article class="team-card reveal reveal-delay-4">
+            <div class="team-card__avatar" aria-hidden="true">
+              <img
+                src="assets/images/ui/team-4.jpg"
+                alt="Brand Lead, Caril Co."
+                width="120"
+                height="120"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <div class="team-card__avatar-fallback" aria-hidden="true">RA</div>
+            </div>
+            <div class="team-card__body">
+              <h3 class="team-card__name">Resmi Alex</h3>
+              <span class="team-card__role">Brand &amp; Marketing Lead</span>
+              <p class="team-card__bio">
+                Resmi built the Currease brand from the ground up — the visual identity,
+                the voice, the stories. Her guiding principle: if it doesn't make a
+                Malayali homesick, it isn't Currease.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         § 6  STATS
+         ══════════════════════════════════════════════════════ -->
+    <section class="about-stats" aria-labelledby="stats-heading">
+      <div class="container">
+        <h2 class="sr-only" id="stats-heading">Currease by the numbers</h2>
+        <div class="about-stats__grid">
+          <div class="about-stats__item reveal reveal-delay-1">
+            <span class="about-stats__number" data-counter data-target="15" data-suffix="+">15+</span>
+            <span class="about-stats__label">Curry Bases</span>
+          </div>
+          <div class="about-stats__item reveal reveal-delay-2">
+            <span class="about-stats__number" data-counter data-target="7">7</span>
+            <span class="about-stats__label">Protein Categories</span>
+          </div>
+          <div class="about-stats__item reveal reveal-delay-3">
+            <span class="about-stats__number" data-counter data-target="18" data-suffix=" mo">18 mo</span>
+            <span class="about-stats__label">Shelf Life</span>
+          </div>
+          <div class="about-stats__item reveal reveal-delay-4">
+            <span class="about-stats__number" data-counter data-target="0">0</span>
+            <span class="about-stats__label">Preservatives</span>
+          </div>
+          <div class="about-stats__item reveal reveal-delay-5">
+            <span class="about-stats__number" data-counter data-target="121" data-suffix="°C">121°C</span>
+            <span class="about-stats__label">Retort Temperature</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         § 7  PROMISE / CTA
+         ══════════════════════════════════════════════════════ -->
+    <section class="about-promise section" aria-labelledby="promise-heading">
+      <div class="container">
+        <div class="about-promise__inner reveal">
+          <div class="about-promise__text">
+            <span class="eyebrow">Our guarantee</span>
+            <h2 class="heading-1" id="promise-heading">
+              If it doesn't taste like Kerala,<br>
+              <em class="text-gold">it doesn't leave Kochi.</em>
+            </h2>
+            <div class="divider"></div>
+            <p>
+              Every batch of Currease is tasted by our team before dispatch. We compare
+              it against a freshly cooked reference dish. If the retorted base doesn't
+              match — the batch doesn't ship. That's the Caril Co. promise.
+            </p>
+            <p>
+              We are proud of what we make. We eat it ourselves, every single day.
+            </p>
+          </div>
+          <div class="about-promise__actions">
+            <a href="shop.html" class="btn btn-primary btn-lg">Shop All Products</a>
+            <a href="our-story.html" class="btn btn-secondary btn-lg">Our Story</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (inlined) -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-brand__logo"><div class="footer-brand__logo-text"><span class="footer-brand__name">Currease</span><span class="footer-brand__sub">by Caril Co.</span></div></a>
+            <p class="footer-brand__tagline">"It's Easy, It's Retorted, It's Currease."</p>
+          </div>
+          <nav class="footer-col"><h3 class="footer-col__heading">Explore</h3><ul class="footer-col__links" role="list">
+            <li><a href="shop.html" class="footer-col__link">Shop All</a></li>
+            <li><a href="bundles.html" class="footer-col__link">Bundle Offers</a></li>
+            <li><a href="recipes.html" class="footer-col__link">Recipes</a></li>
+            <li><a href="about.html" class="footer-col__link">About</a></li>
+            <li><a href="contact.html" class="footer-col__link">Contact</a></li>
+          </ul></nav>
+          <div class="footer-col footer-contact"><h3 class="footer-col__heading">Get in Touch</h3>
+            <address><div class="footer-contact__item"><a href="mailto:currease@carilco.com" class="footer-contact__link">currease@carilco.com</a></div></address>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><div class="footer-bottom__inner">
+      <p class="footer-bottom__copy">&copy; <span id="footer-year">2024</span> Caril Co. Pvt. Ltd. All rights reserved.</p>
+      <p class="footer-bottom__credit">Crafted with love in Kochi 🌴</p>
+    </div></div></div>
+  </footer>
+
+  <div id="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+  <div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Dialog">
+    <div id="modal-box"></div>
+  </div>
+  <div id="cart-overlay"></div>
+  <div id="cart-sidebar" role="complementary" aria-label="Shopping cart"></div>
+
+  <!-- Plain scripts — no ES modules, works on file:// -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scroll Hero — Frame Animation</title>
+  <style>
+    /* ── Reset & Base ────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:   #F5A623;
+      --cream:  #FFF8EE;
+      --bg:     #0E0E0E;
+      --muted:  #9A8F85;
+      --font-d: 'Playfair Display', Georgia, serif;
+      --font-b: 'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: auto; } /* disable smooth-scroll — animator handles it */
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: var(--font-b);
+      overflow-x: hidden;
+    }
+
+    /* ── Loading Screen ──────────────────────────────────── */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #loading-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loading-logo {
+      font-family: var(--font-d);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: -0.02em;
+    }
+
+    .loading-logo span { color: var(--gold); font-style: italic; }
+
+    .progress-track {
+      width: min(320px, 80vw);
+      height: 2px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), #FFB94A);
+      border-radius: 1px;
+      transition: width 0.15s ease;
+    }
+
+    .loading-text {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── Hero Section ────────────────────────────────────── */
+    /* The frame-animator injects a wrapper around #hero-canvas.
+       We just need to set its context here. */
+    #hero-section {
+      position: relative;
+    }
+
+    #hero-canvas {
+      /* Will be made position:absolute + inset:0 by the animator */
+      display: block;
+      width: 100%;
+      height: 100vh;
+      background: var(--bg);
+    }
+
+    /* ── Overlay Content (sits above the canvas) ──────────── */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(2rem, 5vw, 4rem);
+      pointer-events: none;
+      /* Fade in after loading */
+      opacity: 0;
+      transition: opacity 0.8s ease 0.3s;
+    }
+
+    .hero-overlay.visible { opacity: 1; }
+
+    .hero-overlay__inner {
+      max-width: 640px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      opacity: 0.85;
+    }
+
+    .hero-title {
+      font-family: var(--font-d);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em { color: var(--gold); font-style: italic; }
+
+    .hero-scroll-hint {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: hintPulse 2.5s ease-in-out infinite;
+    }
+
+    .hero-scroll-hint::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.5; transform: translateY(0); }
+      50%       { opacity: 1;   transform: translateY(3px); }
+    }
+
+    /* Progress indicator while scrolling */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: var(--gold);
+      z-index: 100;
+      width: 0%;
+      transition: width 0.05s linear;
+      pointer-events: none;
+    }
+
+    /* Frame counter (debug — remove in production) */
+    .frame-counter {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      font-size: 0.65rem;
+      font-family: monospace;
+      color: rgba(255,255,255,0.3);
+      z-index: 100;
+      pointer-events: none;
+      display: none; /* set to block for debugging */
+    }
+
+    /* ── Content Below Hero ──────────────────────────────── */
+    .below-hero {
+      background: var(--bg);
+      padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 4vw, 2rem);
+      max-width: 1280px;
+      margin-inline: auto;
+    }
+
+    .below-hero h2 {
+      font-family: var(--font-d);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .below-hero p {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 60ch;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" role="status" aria-label="Loading animation frames">
+    <p class="loading-logo">Curre<span>ase</span></p>
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <p class="loading-text" id="loading-text">Preparing experience…</p>
+  </div>
+
+  <!-- Scroll progress line -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Frame counter (debug) -->
+  <div class="frame-counter" id="frame-counter">frame: 0 / 2874</div>
+
+  <!-- ── Hero ──────────────────────────────────────────── -->
+  <section id="hero-section" aria-label="Hero animation">
+
+    <!-- The canvas — frame-animator wraps this in a scroll container -->
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+    <!-- Overlay text (positioned above canvas via z-index) -->
+    <div class="hero-overlay" id="hero-overlay" aria-label="Hero content">
+      <div class="hero-overlay__inner">
+        <p class="hero-eyebrow">Kerala, in every pouch</p>
+        <h1 class="hero-title">
+          Real flavour.<br>
+          Zero fuss.<br>
+          <em>Currease.</em>
+        </h1>
+        <p class="hero-scroll-hint">Scroll to explore</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Content below the hero -->
+  <section class="below-hero">
+    <h2>Retorted for purity.</h2>
+    <p>
+      Every Currease curry base is pressure-cooked at 121°C — the same technology
+      NASA uses to keep food safe in space. No preservatives. No artificial colours.
+      Just authentic Kerala, sealed in every pouch.
+    </p>
+  </section>
+
+  <script type="module">
+    import { createFrameAnimator } from './js/frame-animator.js';
+
+    /* ── DOM refs ──────────────────────────────────────── */
+    const loadingScreen  = document.getElementById('loading-screen');
+    const progressBar    = document.getElementById('progress-bar');
+    const progressWrap   = document.getElementById('progress-bar-wrap');
+    const loadingText    = document.getElementById('loading-text');
+    const heroOverlay    = document.getElementById('hero-overlay');
+    const scrollProgress = document.getElementById('scroll-progress');
+    const frameCounter   = document.getElementById('frame-counter');
+
+    /* ── Phase labels ──────────────────────────────────── */
+    const PHASE_LABELS = {
+      keyframe:      'Loading keyframes…',
+      keyframe_done: 'Preparing playback…',
+      buffer:        'Buffering start sequence…',
+      window:        'Ready',
+    };
+
+    /* ── Init animator ─────────────────────────────────── */
+    let animator;
+
+    try {
+      animator = await createFrameAnimator('hero-canvas', {
+        totalFrames:     2874,
+
+        // ── Frame URL pattern ────────────────────────────
+        // Adjust this to match your actual filename format:
+        //   frame_0001.webp, frame_0002.webp …
+        frameUrl: (i) =>
+          `assets/images/frames/frame_${String(i + 1).padStart(4, '0')}.webp`,
+
+        // ── Scroll ───────────────────────────────────────
+        scrollHeight:    6,     // 6× viewport height of scroll distance
+        lerpFactor:      0.09,  // Smoothing (lower = silkier)
+
+        // ── Window ───────────────────────────────────────
+        preloadAhead:    40,    // Frames to fetch ahead
+        preloadBehind:   20,    // Frames to keep behind
+        pruneDistance:   30,    // Frames behind which we free GPU memory
+
+        // ── Network ──────────────────────────────────────
+        maxConcurrent:   8,     // Simultaneous fetch() calls
+
+        // ── Progressive loading ───────────────────────────
+        keyframeInterval: 50,   // 1 keyframe per 50 frames across full timeline
+        initialBuffer:    50,   // Frames to buffer before starting playback
+
+        // ── Callbacks ────────────────────────────────────
+        onProgress({ loaded, total, phase }) {
+          const pct = Math.min(Math.round((loaded / total) * 100), 99);
+          progressBar.style.width = `${pct}%`;
+          progressWrap.setAttribute('aria-valuenow', pct);
+          loadingText.textContent = PHASE_LABELS[phase] || `Loading… ${pct}%`;
+        },
+
+        onReady() {
+          // Initial buffer ready — hide loading screen, show animation
+          progressBar.style.width = '100%';
+          loadingText.textContent = 'Ready!';
+
+          setTimeout(() => {
+            loadingScreen.classList.add('hidden');
+            heroOverlay.classList.add('visible');
+          }, 300);
+        },
+
+        onError(frameIndex, err) {
+          // Silent in production — frame will show nearest keyframe
+          console.warn(`[FrameAnimator] Frame ${frameIndex} failed:`, err.message);
+        },
+      });
+
+    } catch (err) {
+      // Fatal error — show fallback static image
+      console.error('[FrameAnimator] Init failed:', err);
+      loadingText.textContent = 'Failed to load. Please refresh.';
+      loadingText.style.color = '#E74C3C';
+    }
+
+    /* ── Scroll progress bar ────────────────────────────── */
+    window.addEventListener('scroll', () => {
+      const maxScroll = document.body.scrollHeight - window.innerHeight;
+      const pct = (window.scrollY / maxScroll) * 100;
+      scrollProgress.style.width = `${pct}%`;
+
+      // Debug frame counter (remove in production)
+      if (animator && frameCounter.style.display !== 'none') {
+        const frame = Math.round((window.scrollY / maxScroll) * 2873);
+        frameCounter.textContent = `frame: ${frame} / 2874`;
+      }
+    }, { passive: true });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact Currease by Caril Co. — Plot 4, GS Business Park, North Kalamassery, Kochi. Email: currease@carilco.com" />
+  <title>Contact — Currease by Caril Co.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="assets/images/ui/favicon.svg" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/cart.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+</head>
+<body>
+
+  <!-- ── Navbar (inlined) ───────────────────────────────────── -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="Currease — Home">
+        <div class="navbar__logo-mark">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" stroke="var(--gold)" stroke-width="1.5" fill="none" opacity="0.3"/>
+            <path d="M22 10.5C22 10.5 19.5 9 16 9C11.134 9 7 13.134 7 18C7 22.866 11.134 27 16 27C19.5 27 22 25.5 22 25.5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M16 14C16 14 14 15.5 14 17.5C14 19.433 15.343 21 16 21C16.657 21 18 19.433 18 17.5C18 16 17 14.5 17 14.5C17 14.5 17.5 16 16.5 17C15.9 17.6 15.5 18.2 16 19C16.5 18.2 16.1 17.6 15.5 17C16.2 16.3 16 14 16 14Z" fill="var(--gold)"/>
+          </svg>
+        </div>
+        <div class="navbar__logo-text">
+          <span class="navbar__logo-brand">Currease</span>
+          <span class="navbar__logo-sub">by Caril Co.</span>
+        </div>
+      </a>
+      <nav class="navbar__nav" role="navigation" aria-label="Main navigation">
+        <ul class="navbar__links" role="list">
+          <li><a href="index.html"     class="navbar__link" data-page="index">Home</a></li>
+          <li><a href="shop.html"      class="navbar__link" data-page="shop">Shop</a></li>
+          <li><a href="about.html"     class="navbar__link" data-page="about">About</a></li>
+          <li><a href="our-story.html" class="navbar__link" data-page="our-story">Our Story</a></li>
+          <li><a href="recipes.html"   class="navbar__link" data-page="recipes">Recipes</a></li>
+          <li><a href="bundles.html"   class="navbar__link" data-page="bundles">Bundles</a></li>
+          <li><a href="contact.html"   class="navbar__link" data-page="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="navbar__actions">
+        <button class="navbar__cart-btn" id="navbar-cart-btn" aria-label="Open cart (0 items)" aria-haspopup="true" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="navbar__cart-badge" id="cart-badge" aria-hidden="true">0</span>
+        </button>
+        <button class="navbar__hamburger" id="navbar-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Navigation menu" aria-modal="true" aria-hidden="true">
+    <div class="mobile-menu__header">
+      <a href="index.html" class="navbar__logo" aria-label="Currease — Home">
+        <div class="navbar__logo-mark"><svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="var(--gold)" stroke-width="1.5" fill="none" opacity="0.3"/><path d="M22 10.5C22 10.5 19.5 9 16 9C11.134 9 7 13.134 7 18C7 22.866 11.134 27 16 27C19.5 27 22 25.5 22 25.5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M16 14C16 14 14 15.5 14 17.5C14 19.433 15.343 21 16 21C16.657 21 18 19.433 18 17.5C18 16 17 14.5 17 14.5C17 14.5 17.5 16 16.5 17C15.9 17.6 15.5 18.2 16 19C16.5 18.2 16.1 17.6 15.5 17C16.2 16.3 16 14 16 14Z" fill="var(--gold)"/></svg></div>
+        <div class="navbar__logo-text"><span class="navbar__logo-brand">Currease</span><span class="navbar__logo-sub">by Caril Co.</span></div>
+      </a>
+      <button class="mobile-menu__close" id="mobile-menu-close" aria-label="Close navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu__nav" aria-label="Mobile navigation">
+      <ul class="mobile-menu__links" role="list">
+        <li><a href="index.html"     class="mobile-menu__link" data-page="index">Home</a></li>
+        <li><a href="shop.html"      class="mobile-menu__link" data-page="shop">Shop</a></li>
+        <li><a href="about.html"     class="mobile-menu__link" data-page="about">About</a></li>
+        <li><a href="our-story.html" class="mobile-menu__link" data-page="our-story">Our Story</a></li>
+        <li><a href="recipes.html"   class="mobile-menu__link" data-page="recipes">Recipes</a></li>
+        <li><a href="bundles.html"   class="mobile-menu__link" data-page="bundles">Bundles</a></li>
+        <li><a href="contact.html"   class="mobile-menu__link" data-page="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-menu__footer">
+      <p class="mobile-menu__tagline">It's Easy, It's Retorted, It's Currease.</p>
+      <a href="shop.html" class="btn btn-primary btn-sm mobile-menu__cta">Shop Now</a>
+    </div>
+  </div>
+  <div class="mobile-menu__backdrop" id="mobile-menu-backdrop" aria-hidden="true"></div>
+  <div class="navbar-spacer" aria-hidden="true"></div>
+
+  <main id="main-content" role="main">
+
+    <!-- Hero -->
+    <section class="page-hero contact-hero" aria-labelledby="contact-heading">
+      <div class="container">
+        <span class="eyebrow">Say hello</span>
+        <h1 class="display-2" id="contact-heading">Get in touch</h1>
+        <p class="contact-hero__sub">
+          Questions, wholesale enquiries, bulk orders, or just want to tell us about
+          your Currease experience — we read every message.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact body -->
+    <section class="section--sm contact-body" aria-label="Contact information and form">
+      <div class="container">
+        <div class="contact-grid">
+
+          <!-- LEFT: Form -->
+          <div class="contact-form-wrap reveal">
+            <div class="contact-form-panel">
+              <h2 class="contact-form__heading">Send us a message</h2>
+              <p class="contact-form__sub">We typically respond within one business day.</p>
+
+              <form class="contact-form" id="contact-form" novalidate aria-label="Contact form">
+                <div class="form-group">
+                  <label class="form-label" for="contact-name">Name <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="contact-name" name="name" class="form-input" placeholder="Your name" autocomplete="name" required aria-required="true" aria-describedby="contact-name-error" />
+                  <span class="form-error" id="contact-name-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact-email">Email <span class="required" aria-hidden="true">*</span></label>
+                  <input type="email" id="contact-email" name="email" class="form-input" placeholder="you@example.com" autocomplete="email" required aria-required="true" aria-describedby="contact-email-error" />
+                  <span class="form-error" id="contact-email-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact-subject">Subject</label>
+                  <select id="contact-subject" name="subject" class="form-select">
+                    <option value="">Choose a topic (optional)</option>
+                    <option value="order">Order enquiry</option>
+                    <option value="wholesale">Wholesale / bulk orders</option>
+                    <option value="feedback">Product feedback</option>
+                    <option value="nri">NRI / international shipping</option>
+                    <option value="media">Press / media</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact-message">Message <span class="required" aria-hidden="true">*</span></label>
+                  <textarea id="contact-message" name="message" class="form-textarea" placeholder="Tell us how we can help…" rows="6" required aria-required="true" aria-describedby="contact-message-error"></textarea>
+                  <span class="form-error" id="contact-message-error" role="alert"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-full" id="contact-submit-btn">
+                  Send Message
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                  </svg>
+                </button>
+
+                <div class="contact-success" id="contact-success" hidden role="alert" aria-live="polite">
+                  <div class="contact-success__icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="contact-success__title">Message sent!</p>
+                    <p class="contact-success__sub">We'll be in touch within one business day. Thank you!</p>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- RIGHT: Info -->
+          <aside class="contact-info reveal reveal-delay-2" aria-label="Contact details">
+
+            <div class="contact-info-block">
+              <div class="contact-info-block__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="contact-info-block__label">Our address</h3>
+                <address class="contact-info-block__text">
+                  Plot 4, GS Business Park,<br>
+                  HMT Road, North Kalamassery,<br>
+                  Kochi, Kerala 683 563
+                </address>
+              </div>
+            </div>
+
+            <div class="contact-info-block">
+              <div class="contact-info-block__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="contact-info-block__label">Email us</h3>
+                <a href="mailto:currease@carilco.com" class="contact-info-block__link">currease@carilco.com</a>
+              </div>
+            </div>
+
+            <div class="contact-info-block">
+              <div class="contact-info-block__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="contact-info-block__label">Follow us</h3>
+                <div class="contact-socials">
+                  <a href="https://instagram.com/carilcocurrease" target="_blank" rel="noopener noreferrer" class="contact-social-link" aria-label="Follow Currease on Instagram">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    Instagram
+                  </a>
+                  <a href="https://www.facebook.com/CarilcoCurrease" target="_blank" rel="noopener noreferrer" class="contact-social-link" aria-label="Follow Currease on Facebook">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    Facebook
+                  </a>
+                  <a href="https://www.youtube.com/channel/UCNbyHC6G2-GItY_Mg3Xf27Q" target="_blank" rel="noopener noreferrer" class="contact-social-link" aria-label="Watch Currease on YouTube">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+                    YouTube
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-map">
+              <div class="contact-map__frame">
+                <iframe
+                  src="https://maps.google.com/maps?q=North+Kalamassery,+Kochi,+Kerala+683563&output=embed&z=14"
+                  width="100%" height="260" style="border:0" allowfullscreen="" loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title="Caril Co. location — North Kalamassery, Kochi"
+                ></iframe>
+              </div>
+              <a href="https://maps.google.com/maps?q=North+Kalamassery,+Kochi,+Kerala+683563" target="_blank" rel="noopener noreferrer" class="contact-map__link">Open in Google Maps →</a>
+            </div>
+
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer (inlined) ──────────────────────────────────── -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-cta">
+      <div class="container">
+        <div class="footer-cta__inner">
+          <div class="footer-cta__text">
+            <span class="eyebrow">Stock up today</span>
+            <h2 class="footer-cta__heading">Kerala in every pouch. <em>Currease.</em></h2>
+            <p>No fuss. No preservatives. No compromise on flavour.</p>
+          </div>
+          <div class="footer-cta__actions">
+            <a href="shop.html" class="btn btn-primary btn-lg">Shop All Products</a>
+            <a href="bundles.html" class="btn btn-secondary btn-lg">View Bundles</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-brand__logo" aria-label="Currease — Home">
+              <div class="footer-brand__logo-text"><span class="footer-brand__name">Currease</span><span class="footer-brand__sub">by Caril Co.</span></div>
+            </a>
+            <p class="footer-brand__tagline">"It's Easy, It's Retorted,<br>It's Currease."</p>
+          </div>
+          <nav class="footer-col" aria-label="Explore pages">
+            <h3 class="footer-col__heading">Explore</h3>
+            <ul class="footer-col__links" role="list">
+              <li><a href="shop.html"      class="footer-col__link">Shop All</a></li>
+              <li><a href="bundles.html"   class="footer-col__link">Bundle Offers</a></li>
+              <li><a href="recipes.html"   class="footer-col__link">Recipes</a></li>
+              <li><a href="about.html"     class="footer-col__link">About Currease</a></li>
+              <li><a href="our-story.html" class="footer-col__link">Our Story</a></li>
+              <li><a href="contact.html"   class="footer-col__link">Contact Us</a></li>
+            </ul>
+          </nav>
+          <div class="footer-col footer-contact">
+            <h3 class="footer-col__heading">Get in Touch</h3>
+            <address class="footer-address">
+              <div class="footer-contact__item"><span>Plot 4, GS Business Park,<br>HMT Road, North Kalamassery,<br>Kochi, Kerala 683 563</span></div>
+              <div class="footer-contact__item"><a href="mailto:currease@carilco.com" class="footer-contact__link">currease@carilco.com</a></div>
+            </address>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container"><div class="footer-bottom__inner">
+        <p class="footer-bottom__copy">&copy; <span id="footer-year">2024</span> Caril Co. Pvt. Ltd. All rights reserved.</p>
+        <p class="footer-bottom__credit">Crafted with love in Kochi 🌴</p>
+      </div></div>
+    </div>
+  </footer>
+
+  <div id="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+  <div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Dialog"><div id="modal-box"></div></div>
+  <div id="cart-overlay"></div>
+  <div id="cart-sidebar" role="complementary" aria-label="Shopping cart"></div>
+
+  <!-- Plain scripts — no ES modules, works on file:// -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/navbar.js"></script>
+  <script>
+    // Footer year
+    var yr = document.getElementById('footer-year');
+    if (yr) yr.textContent = new Date().getFullYear();
+    // Scroll reveal
+    if (typeof initScrollReveal === 'function') initScrollReveal();
+
+    // ── Contact Form ────────────────────────────────────────
+    (function() {
+      var form      = document.getElementById('contact-form');
+      var submitBtn = document.getElementById('contact-submit-btn');
+      var successEl = document.getElementById('contact-success');
+      if (!form) return;
+
+      ['contact-name','contact-email','contact-message'].forEach(function(id) {
+        var field = document.getElementById(id);
+        if (!field) return;
+        field.addEventListener('blur',  function() { validateField(field); });
+        field.addEventListener('input', function() { if (field.classList.contains('error')) validateField(field); });
+      });
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var nf = document.getElementById('contact-name');
+        var ef = document.getElementById('contact-email');
+        var mf = document.getElementById('contact-message');
+        var ok = validateField(nf) & validateField(ef) & validateField(mf);
+        if (!ok) {
+          if (typeof showToast === 'function') showToast('Please fix the errors and try again.', 'error');
+          var first = form.querySelector('.form-input.error, .form-textarea.error');
+          if (first) first.focus();
+          return;
+        }
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+        setTimeout(function() {
+          form.querySelectorAll('.form-group').forEach(function(g) { g.style.display = 'none'; });
+          submitBtn.style.display = 'none';
+          if (successEl) successEl.removeAttribute('hidden');
+          if (typeof showToast === 'function') showToast("Message sent! We'll be in touch.", 'success');
+        }, 900);
+      });
+
+      function validateField(field) {
+        if (!field) return true;
+        var id = field.id, value = field.value.trim(), error = '';
+        if (id === 'contact-name') {
+          if (!value) error = 'Please enter your name.';
+          else if (value.length < 2) error = 'Name must be at least 2 characters.';
+        } else if (id === 'contact-email') {
+          if (!value) error = 'Please enter your email address.';
+          else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) error = 'Please enter a valid email address.';
+        } else if (id === 'contact-message') {
+          if (!value) error = 'Please enter your message.';
+          else if (value.length < 10) error = 'Message must be at least 10 characters.';
+        }
+        var errorEl = document.getElementById(id + '-error');
+        if (errorEl) { errorEl.textContent = error; errorEl.classList.toggle('visible', !!error); }
+        field.classList.toggle('error', !!error);
+        return !error;
+      }
+    })();
+  </script>
+</body>
+</html>

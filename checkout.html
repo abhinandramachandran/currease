@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Checkout — Currease by Caril Co." />
+  <title>Checkout — Currease by Caril Co.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="assets/images/ui/favicon.svg" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/cart.css" />
+  <link rel="stylesheet" href="css/checkout.css" />
+</head>
+<body>
+
+  <div id="navbar-placeholder"></div>
+  <div class="navbar-spacer" aria-hidden="true"></div>
+
+  <main id="main-content" role="main" class="checkout-main">
+    <div class="container">
+
+      <!-- ── Step Indicator ──────────────────────────────── -->
+      <nav class="step-indicator" aria-label="Checkout progress">
+        <ol class="step-indicator__list" role="list">
+          <li class="step-indicator__item active" id="step-ind-1" aria-current="step">
+            <span class="step-indicator__num" aria-hidden="true">1</span>
+            <span class="step-indicator__label">Delivery</span>
+          </li>
+          <li class="step-indicator__item" id="step-ind-2">
+            <span class="step-indicator__num" aria-hidden="true">2</span>
+            <span class="step-indicator__label">Review</span>
+          </li>
+          <li class="step-indicator__item" id="step-ind-3">
+            <span class="step-indicator__num" aria-hidden="true">3</span>
+            <span class="step-indicator__label">Payment</span>
+          </li>
+          <li class="step-indicator__item" id="step-ind-4">
+            <span class="step-indicator__num" aria-hidden="true">4</span>
+            <span class="step-indicator__label">Confirmed</span>
+          </li>
+        </ol>
+        <div class="step-indicator__track" aria-hidden="true">
+          <div class="step-indicator__progress" id="step-progress"></div>
+        </div>
+      </nav>
+
+      <div class="checkout-body">
+
+        <!-- ════════════════════════════════════════════════
+             STEP 1 — DELIVERY DETAILS
+             ════════════════════════════════════════════════ -->
+        <div class="checkout-step" id="step-1" role="region" aria-labelledby="step-1-heading">
+          <div class="checkout-step__inner">
+
+            <div class="checkout-form-panel">
+              <h1 class="checkout-step__heading" id="step-1-heading">Delivery Details</h1>
+              <p class="checkout-step__sub">We'll ship your Currease order to this address.</p>
+
+              <form class="checkout-form" id="delivery-form" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="full-name">
+                      Full Name <span class="required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="full-name"
+                      name="fullName"
+                      class="form-input"
+                      placeholder="Arun Krishnan"
+                      autocomplete="name"
+                      required
+                      aria-required="true"
+                      aria-describedby="full-name-error"
+                    />
+                    <span class="form-error" id="full-name-error" role="alert">Please enter your full name.</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="phone">
+                      Phone <span class="required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      class="form-input"
+                      placeholder="9876543210"
+                      autocomplete="tel"
+                      maxlength="10"
+                      required
+                      aria-required="true"
+                      aria-describedby="phone-error"
+                    />
+                    <span class="form-error" id="phone-error" role="alert">Enter a valid 10-digit Indian mobile number.</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="email">
+                    Email <span class="required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-input"
+                    placeholder="arun@example.com"
+                    autocomplete="email"
+                    required
+                    aria-required="true"
+                    aria-describedby="email-error"
+                  />
+                  <span class="form-error" id="email-error" role="alert">Please enter a valid email address.</span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="address1">
+                    Address Line 1 <span class="required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="address1"
+                    name="address1"
+                    class="form-input"
+                    placeholder="House no., Street name"
+                    autocomplete="address-line1"
+                    required
+                    aria-required="true"
+                    aria-describedby="address1-error"
+                  />
+                  <span class="form-error" id="address1-error" role="alert">Please enter your address.</span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="address2">Address Line 2 <span class="optional">(optional)</span></label>
+                  <input
+                    type="text"
+                    id="address2"
+                    name="address2"
+                    class="form-input"
+                    placeholder="Apartment, landmark, area"
+                    autocomplete="address-line2"
+                  />
+                </div>
+
+                <div class="form-row form-row--3">
+                  <div class="form-group">
+                    <label class="form-label" for="city">
+                      City <span class="required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="city"
+                      name="city"
+                      class="form-input"
+                      placeholder="Kochi"
+                      autocomplete="address-level2"
+                      required
+                      aria-required="true"
+                      aria-describedby="city-error"
+                    />
+                    <span class="form-error" id="city-error" role="alert">Please enter your city.</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="state">
+                      State <span class="required" aria-hidden="true">*</span>
+                    </label>
+                    <select
+                      id="state"
+                      name="state"
+                      class="form-select"
+                      required
+                      aria-required="true"
+                      aria-describedby="state-error"
+                    >
+                      <option value="">Select state</option>
+                      <option value="AN">Andaman and Nicobar Islands</option>
+                      <option value="AP">Andhra Pradesh</option>
+                      <option value="AR">Arunachal Pradesh</option>
+                      <option value="AS">Assam</option>
+                      <option value="BR">Bihar</option>
+                      <option value="CH">Chandigarh</option>
+                      <option value="CG">Chhattisgarh</option>
+                      <option value="DD">Dadra and Nagar Haveli and Daman and Diu</option>
+                      <option value="DL">Delhi</option>
+                      <option value="GA">Goa</option>
+                      <option value="GJ">Gujarat</option>
+                      <option value="HR">Haryana</option>
+                      <option value="HP">Himachal Pradesh</option>
+                      <option value="JK">Jammu and Kashmir</option>
+                      <option value="JH">Jharkhand</option>
+                      <option value="KA">Karnataka</option>
+                      <option value="KL" selected>Kerala</option>
+                      <option value="LA">Ladakh</option>
+                      <option value="LD">Lakshadweep</option>
+                      <option value="MP">Madhya Pradesh</option>
+                      <option value="MH">Maharashtra</option>
+                      <option value="MN">Manipur</option>
+                      <option value="ML">Meghalaya</option>
+                      <option value="MZ">Mizoram</option>
+                      <option value="NL">Nagaland</option>
+                      <option value="OD">Odisha</option>
+                      <option value="PY">Puducherry</option>
+                      <option value="PB">Punjab</option>
+                      <option value="RJ">Rajasthan</option>
+                      <option value="SK">Sikkim</option>
+                      <option value="TN">Tamil Nadu</option>
+                      <option value="TS">Telangana</option>
+                      <option value="TR">Tripura</option>
+                      <option value="UP">Uttar Pradesh</option>
+                      <option value="UK">Uttarakhand</option>
+                      <option value="WB">West Bengal</option>
+                    </select>
+                    <span class="form-error" id="state-error" role="alert">Please select your state.</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="pincode">
+                      Pincode <span class="required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="pincode"
+                      name="pincode"
+                      class="form-input"
+                      placeholder="682016"
+                      maxlength="6"
+                      inputmode="numeric"
+                      pattern="[0-9]{6}"
+                      required
+                      aria-required="true"
+                      aria-describedby="pincode-error"
+                    />
+                    <span class="form-error" id="pincode-error" role="alert">Enter a valid 6-digit pincode.</span>
+                  </div>
+                </div>
+
+                <div class="checkout-form__actions">
+                  <a href="shop.html" class="btn btn-ghost">← Back to Shop</a>
+                  <button type="submit" class="btn btn-primary btn-lg" id="step1-next">
+                    Continue to Review
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Order summary sidebar -->
+            <aside class="checkout-summary-panel" aria-label="Order summary">
+              <div id="checkout-summary-1"></div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ════════════════════════════════════════════════
+             STEP 2 — ORDER REVIEW
+             ════════════════════════════════════════════════ -->
+        <div class="checkout-step hidden" id="step-2" role="region" aria-labelledby="step-2-heading">
+          <div class="checkout-step__inner">
+
+            <div class="checkout-form-panel">
+              <h2 class="checkout-step__heading" id="step-2-heading">Review Your Order</h2>
+              <p class="checkout-step__sub">Check quantities and confirm before payment.</p>
+
+              <div class="review-items" id="review-items" aria-label="Cart items">
+                <!-- Rendered by checkout.js -->
+              </div>
+
+              <div class="checkout-form__actions">
+                <button class="btn btn-ghost" id="step2-back">← Back</button>
+                <button class="btn btn-primary btn-lg" id="step2-next">
+                  Proceed to Payment
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <aside class="checkout-summary-panel" aria-label="Order summary">
+              <div id="checkout-summary-2"></div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ════════════════════════════════════════════════
+             STEP 3 — PAYMENT
+             ════════════════════════════════════════════════ -->
+        <div class="checkout-step hidden" id="step-3" role="region" aria-labelledby="step-3-heading">
+          <div class="checkout-step__inner">
+
+            <div class="checkout-form-panel">
+              <h2 class="checkout-step__heading" id="step-3-heading">Payment</h2>
+              <p class="checkout-step__sub">Your payment information is handled securely.</p>
+
+              <!-- Payment method selector -->
+              <div class="payment-methods" role="radiogroup" aria-labelledby="payment-method-label">
+                <p class="payment-method-label" id="payment-method-label">Choose payment method</p>
+
+                <label class="payment-method-option active" id="pm-upi-label">
+                  <input type="radio" name="payment-method" value="upi" checked class="payment-radio" aria-describedby="pm-upi-label" />
+                  <div class="payment-method-option__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+                    </svg>
+                  </div>
+                  <div class="payment-method-option__body">
+                    <span class="payment-method-option__name">UPI</span>
+                    <span class="payment-method-option__desc">GPay, PhonePe, Paytm, BHIM</span>
+                  </div>
+                  <span class="payment-method-option__check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </span>
+                </label>
+
+                <label class="payment-method-option" id="pm-card-label">
+                  <input type="radio" name="payment-method" value="card" class="payment-radio" />
+                  <div class="payment-method-option__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+                    </svg>
+                  </div>
+                  <div class="payment-method-option__body">
+                    <span class="payment-method-option__name">Credit / Debit Card</span>
+                    <span class="payment-method-option__desc">Visa, Mastercard, RuPay</span>
+                  </div>
+                  <span class="payment-method-option__check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </span>
+                </label>
+
+                <label class="payment-method-option" id="pm-nb-label">
+                  <input type="radio" name="payment-method" value="netbanking" class="payment-radio" />
+                  <div class="payment-method-option__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                  </div>
+                  <div class="payment-method-option__body">
+                    <span class="payment-method-option__name">Net Banking</span>
+                    <span class="payment-method-option__desc">SBI, HDFC, ICICI, Axis & more</span>
+                  </div>
+                  <span class="payment-method-option__check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </span>
+                </label>
+
+                <label class="payment-method-option" id="pm-cod-label">
+                  <input type="radio" name="payment-method" value="cod" class="payment-radio" />
+                  <div class="payment-method-option__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                  </div>
+                  <div class="payment-method-option__body">
+                    <span class="payment-method-option__name">Cash on Delivery</span>
+                    <span class="payment-method-option__desc">Pay when your order arrives</span>
+                  </div>
+                  <span class="payment-method-option__check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </span>
+                </label>
+              </div>
+
+              <!-- Payment detail panels -->
+              <div class="payment-detail-panels">
+
+                <!-- UPI panel -->
+                <div class="payment-panel active" id="panel-upi" role="region" aria-label="UPI payment">
+                  <div class="form-group">
+                    <label class="form-label" for="upi-id">UPI ID <span class="required" aria-hidden="true">*</span></label>
+                    <input
+                      type="text"
+                      id="upi-id"
+                      class="form-input"
+                      placeholder="yourname@upi"
+                      autocomplete="off"
+                      aria-describedby="upi-id-error"
+                    />
+                    <span class="form-error" id="upi-id-error" role="alert">Enter a valid UPI ID (e.g. name@upi).</span>
+                  </div>
+                  <button class="btn btn-primary btn-lg btn-full pay-btn" id="upi-pay-btn">
+                    Pay Now
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Card panel -->
+                <div class="payment-panel" id="panel-card" role="region" aria-label="Card payment">
+                  <div class="form-group">
+                    <label class="form-label" for="card-number">Card Number <span class="required" aria-hidden="true">*</span></label>
+                    <input
+                      type="text"
+                      id="card-number"
+                      class="form-input"
+                      placeholder="1234 5678 9012 3456"
+                      maxlength="19"
+                      inputmode="numeric"
+                      autocomplete="cc-number"
+                      aria-describedby="card-number-error"
+                    />
+                    <span class="form-error" id="card-number-error" role="alert">Enter a valid 16-digit card number.</span>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label" for="card-expiry">Expiry <span class="required" aria-hidden="true">*</span></label>
+                      <input
+                        type="text"
+                        id="card-expiry"
+                        class="form-input"
+                        placeholder="MM / YY"
+                        maxlength="7"
+                        autocomplete="cc-exp"
+                        aria-describedby="card-expiry-error"
+                      />
+                      <span class="form-error" id="card-expiry-error" role="alert">Enter a valid expiry date.</span>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="card-cvv">CVV <span class="required" aria-hidden="true">*</span></label>
+                      <input
+                        type="password"
+                        id="card-cvv"
+                        class="form-input"
+                        placeholder="•••"
+                        maxlength="4"
+                        inputmode="numeric"
+                        autocomplete="cc-csc"
+                        aria-describedby="card-cvv-error"
+                      />
+                      <span class="form-error" id="card-cvv-error" role="alert">Enter a valid CVV.</span>
+                    </div>
+                  </div>
+                  <button class="btn btn-primary btn-lg btn-full pay-btn" id="card-pay-btn">
+                    Pay Now
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Net Banking panel -->
+                <div class="payment-panel" id="panel-netbanking" role="region" aria-label="Net banking payment">
+                  <div class="form-group">
+                    <label class="form-label" for="bank-select">Select Your Bank <span class="required" aria-hidden="true">*</span></label>
+                    <select id="bank-select" class="form-select" aria-describedby="bank-select-error">
+                      <option value="">Choose bank</option>
+                      <option value="sbi">State Bank of India</option>
+                      <option value="hdfc">HDFC Bank</option>
+                      <option value="icici">ICICI Bank</option>
+                      <option value="axis">Axis Bank</option>
+                      <option value="kotak">Kotak Mahindra Bank</option>
+                      <option value="idbi">IDBI Bank</option>
+                      <option value="bob">Bank of Baroda</option>
+                      <option value="pnb">Punjab National Bank</option>
+                      <option value="canara">Canara Bank</option>
+                      <option value="federal">Federal Bank</option>
+                      <option value="south-indian">South Indian Bank</option>
+                      <option value="other">Other</option>
+                    </select>
+                    <span class="form-error" id="bank-select-error" role="alert">Please select your bank.</span>
+                  </div>
+                  <button class="btn btn-primary btn-lg btn-full pay-btn" id="nb-pay-btn">
+                    Proceed to Bank
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- COD panel -->
+                <div class="payment-panel" id="panel-cod" role="region" aria-label="Cash on delivery">
+                  <div class="cod-message">
+                    <div class="cod-message__icon" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                        <line x1="12" y1="1" x2="12" y2="23"/>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <h4>Pay when you receive</h4>
+                      <p>Keep the exact amount ready at delivery. Our courier accepts cash only. ₹30 COD handling fee applies.</p>
+                    </div>
+                  </div>
+                  <button class="btn btn-primary btn-lg btn-full pay-btn" id="cod-pay-btn">
+                    Place Order
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </button>
+                </div>
+
+              </div><!-- /payment-detail-panels -->
+
+              <div class="payment-security-note" aria-label="Security information">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <span>256-bit SSL encryption · Your payment data is never stored on our servers.</span>
+              </div>
+
+              <div class="checkout-form__actions">
+                <button class="btn btn-ghost" id="step3-back">← Back</button>
+              </div>
+            </div>
+
+            <aside class="checkout-summary-panel" aria-label="Order summary">
+              <div id="checkout-summary-3"></div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ════════════════════════════════════════════════
+             STEP 4 — CONFIRMATION
+             ════════════════════════════════════════════════ -->
+        <div class="checkout-step hidden" id="step-4" role="region" aria-labelledby="step-4-heading">
+          <div class="confirmation">
+
+            <!-- Animated checkmark -->
+            <div class="confirmation__check" aria-hidden="true">
+              <svg class="confirmation__check-svg" viewBox="0 0 52 52">
+                <circle class="confirmation__check-circle" cx="26" cy="26" r="25" fill="none"/>
+                <path class="confirmation__check-tick" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+              </svg>
+            </div>
+
+            <div class="confirmation__body">
+              <span class="eyebrow">Thank you!</span>
+              <h2 class="confirmation__heading" id="step-4-heading">Order Placed!</h2>
+              <p class="confirmation__sub">
+                Your Currease order is confirmed. We'll pack it with care and ship it from Kochi.
+              </p>
+
+              <div class="confirmation__order-id">
+                Order ID: <strong id="order-id-display">#CUR-00000</strong>
+              </div>
+
+              <div class="confirmation__items" id="confirmation-items" aria-label="Items ordered">
+                <!-- Rendered by checkout.js -->
+              </div>
+
+              <div class="confirmation__meta">
+                <div class="confirmation__meta-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                  </svg>
+                  <span>Est. delivery: <strong>3–5 business days</strong></span>
+                </div>
+                <div class="confirmation__meta-item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                  </svg>
+                  <span>Confirmation sent to your email</span>
+                </div>
+              </div>
+
+              <div class="confirmation__actions">
+                <a href="shop.html" class="btn btn-primary btn-lg" id="continue-shopping-confirm">
+                  Continue Shopping
+                </a>
+                <button class="btn btn-ghost btn-lg" id="track-order-btn">
+                  Track Order
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /checkout-body -->
+    </div><!-- /container -->
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <div id="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+  <div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Dialog">
+    <div id="modal-box"></div>
+  </div>
+  <div id="cart-overlay"></div>
+  <div id="cart-sidebar" role="complementary" aria-label="Shopping cart"></div>
+
+  <script type="module" src="js/checkout.js"></script>
+</body>
+</html>

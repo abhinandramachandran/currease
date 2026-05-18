@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shop all Currease Kerala curry bases — Chicken, Beef, Seafood, Pork, Mutton, Duck and Egg. Retort-processed, no preservatives. Ships across India." />
+  <title>Shop — Currease by Caril Co.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="assets/images/ui/favicon.svg" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/cart.css" />
+  <link rel="stylesheet" href="css/shop.css" />
+</head>
+<body>
+
+  <!-- Navbar (inlined) -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="Currease — Home">
+        <div class="navbar__logo-mark">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" stroke="var(--gold)" stroke-width="1.5" fill="none" opacity="0.3"/>
+            <path d="M22 10.5C22 10.5 19.5 9 16 9C11.134 9 7 13.134 7 18C7 22.866 11.134 27 16 27C19.5 27 22 25.5 22 25.5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M16 14C16 14 14 15.5 14 17.5C14 19.433 15.343 21 16 21C16.657 21 18 19.433 18 17.5C18 16 17 14.5 17 14.5C17 14.5 17.5 16 16.5 17C15.9 17.6 15.5 18.2 16 19C16.5 18.2 16.1 17.6 15.5 17C16.2 16.3 16 14 16 14Z" fill="var(--gold)"/>
+          </svg>
+        </div>
+        <div class="navbar__logo-text">
+          <span class="navbar__logo-brand">Currease</span>
+          <span class="navbar__logo-sub">by Caril Co.</span>
+        </div>
+      </a>
+      <nav class="navbar__nav" role="navigation" aria-label="Main navigation">
+        <ul class="navbar__links" role="list">
+          <li><a href="index.html"     class="navbar__link" data-page="index">Home</a></li>
+          <li><a href="shop.html"      class="navbar__link" data-page="shop">Shop</a></li>
+          <li><a href="about.html"     class="navbar__link" data-page="about">About</a></li>
+          <li><a href="our-story.html" class="navbar__link" data-page="our-story">Our Story</a></li>
+          <li><a href="recipes.html"   class="navbar__link" data-page="recipes">Recipes</a></li>
+          <li><a href="bundles.html"   class="navbar__link" data-page="bundles">Bundles</a></li>
+          <li><a href="contact.html"   class="navbar__link" data-page="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="navbar__actions">
+        <button class="navbar__cart-btn" id="navbar-cart-btn" aria-label="Open cart (0 items)" aria-haspopup="true" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="navbar__cart-badge" id="cart-badge" aria-hidden="true">0</span>
+        </button>
+        <button class="navbar__hamburger" id="navbar-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Navigation menu" aria-modal="true" aria-hidden="true">
+    <div class="mobile-menu__header">
+      <a href="index.html" class="navbar__logo" aria-label="Currease — Home">
+        <div class="navbar__logo-mark"><svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="var(--gold)" stroke-width="1.5" fill="none" opacity="0.3"/><path d="M22 10.5C22 10.5 19.5 9 16 9C11.134 9 7 13.134 7 18C7 22.866 11.134 27 16 27C19.5 27 22 25.5 22 25.5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M16 14C16 14 14 15.5 14 17.5C14 19.433 15.343 21 16 21C16.657 21 18 19.433 18 17.5C18 16 17 14.5 17 14.5C17 14.5 17.5 16 16.5 17C15.9 17.6 15.5 18.2 16 19C16.5 18.2 16.1 17.6 15.5 17C16.2 16.3 16 14 16 14Z" fill="var(--gold)"/></svg></div>
+        <div class="navbar__logo-text"><span class="navbar__logo-brand">Currease</span><span class="navbar__logo-sub">by Caril Co.</span></div>
+      </a>
+      <button class="mobile-menu__close" id="mobile-menu-close" aria-label="Close navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu__nav" aria-label="Mobile navigation">
+      <ul class="mobile-menu__links" role="list">
+        <li><a href="index.html"     class="mobile-menu__link" data-page="index">Home</a></li>
+        <li><a href="shop.html"      class="mobile-menu__link" data-page="shop">Shop</a></li>
+        <li><a href="about.html"     class="mobile-menu__link" data-page="about">About</a></li>
+        <li><a href="our-story.html" class="mobile-menu__link" data-page="our-story">Our Story</a></li>
+        <li><a href="recipes.html"   class="mobile-menu__link" data-page="recipes">Recipes</a></li>
+        <li><a href="bundles.html"   class="mobile-menu__link" data-page="bundles">Bundles</a></li>
+        <li><a href="contact.html"   class="mobile-menu__link" data-page="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-menu__footer">
+      <p class="mobile-menu__tagline">It's Easy, It's Retorted, It's Currease.</p>
+      <a href="shop.html" class="btn btn-primary btn-sm mobile-menu__cta">Shop Now</a>
+    </div>
+  </div>
+  <div class="mobile-menu__backdrop" id="mobile-menu-backdrop" aria-hidden="true"></div>
+  <div class="navbar-spacer" aria-hidden="true"></div>
+
+  <main id="main-content" role="main">
+
+    <!-- ── Page Hero ──────────────────────────────────────── -->
+    <section class="page-hero shop-hero" aria-label="Shop header">
+      <div class="container">
+        <div class="shop-hero__inner">
+          <div class="shop-hero__text">
+            <span class="eyebrow">All products</span>
+            <h1 class="display-2">Kerala, every protein.</h1>
+            <p>15 authentic curry bases. Retorted for purity. Ready in 15&nbsp;minutes.</p>
+          </div>
+          <div class="shop-hero__stats" aria-label="Quick facts">
+            <div class="shop-hero__stat">
+              <strong>15+</strong><span>Products</span>
+            </div>
+            <div class="shop-hero__stat">
+              <strong>7</strong><span>Categories</span>
+            </div>
+            <div class="shop-hero__stat">
+              <strong>0</strong><span>Preservatives</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Shop Body ───────────────────────────────────────── -->
+    <section class="shop-body section--sm" aria-label="Product listing">
+      <div class="container">
+        <div class="shop-layout">
+
+          <!-- ── Filter + Sort Toolbar ─────────────────────── -->
+          <div class="shop-toolbar" role="toolbar" aria-label="Filter and sort products">
+
+            <!-- Search bar -->
+            <div class="shop-search-row">
+              <div class="shop-search-wrap">
+                <svg class="shop-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input
+                  type="search"
+                  id="shop-search"
+                  class="shop-search-input"
+                  placeholder="Search by name, category, price…"
+                  aria-label="Search products"
+                  autocomplete="off"
+                />
+                <button class="shop-search-clear" id="shop-search-clear" aria-label="Clear search" hidden>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Category tabs + sort row -->
+            <div class="shop-toolbar-bottom">
+              <div class="shop-tabs" role="tablist" aria-label="Product categories">
+                <button class="shop-tab active" role="tab" aria-selected="true"  data-category="all"     aria-controls="product-grid">All</button>
+                <button class="shop-tab"        role="tab" aria-selected="false" data-category="chicken" aria-controls="product-grid">🍗 Chicken</button>
+                <button class="shop-tab"        role="tab" aria-selected="false" data-category="beef"    aria-controls="product-grid">🥩 Beef</button>
+                <button class="shop-tab"        role="tab" aria-selected="false" data-category="seafood" aria-controls="product-grid">🦐 Seafood</button>
+                <button class="shop-tab"        role="tab" aria-selected="false" data-category="pork"    aria-controls="product-grid">🥓 Pork</button>
+                <button class="shop-tab"        role="tab" aria-selected="false" data-category="mutton"  aria-controls="product-grid">🐑 Mutton</button>
+                <button class="shop-tab"        role="tab" aria-selected="false" data-category="duck"    aria-controls="product-grid">🦆 Duck</button>
+                <button class="shop-tab"        role="tab" aria-selected="false" data-category="egg"     aria-controls="product-grid">🥚 Egg</button>
+              </div>
+
+              <!-- Sort + result count -->
+              <div class="shop-toolbar__right">
+                <span class="shop-result-count" id="result-count" aria-live="polite" aria-atomic="true">
+                  Showing <strong id="result-num">0</strong> products
+                </span>
+                <div class="shop-sort-wrap">
+                  <label for="sort-select" class="sr-only">Sort products</label>
+                  <select class="form-select shop-sort" id="sort-select" aria-label="Sort products">
+                    <option value="default">Sort: Default</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="name-asc">Name: A–Z</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Product Grid ───────────────────────────────── -->
+          <div
+            class="shop-grid"
+            id="product-grid"
+            role="region"
+            aria-label="Products"
+            aria-live="polite"
+            aria-atomic="false"
+          >
+            <!-- Rendered by shop.js -->
+          </div>
+
+          <!-- Empty state (hidden by default) -->
+          <div class="shop-empty" id="shop-empty" hidden aria-hidden="true">
+            <div class="empty-state">
+              <svg class="empty-state__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <p class="empty-state__title">No products found</p>
+              <p class="empty-state__text">Try a different category or reset the filters.</p>
+              <button class="btn btn-secondary btn-sm" id="reset-filters-btn">Show All Products</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Footer (inlined) -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-brand__logo"><div class="footer-brand__logo-text"><span class="footer-brand__name">Currease</span><span class="footer-brand__sub">by Caril Co.</span></div></a>
+            <p class="footer-brand__tagline">"It's Easy, It's Retorted, It's Currease."</p>
+          </div>
+          <nav class="footer-col"><h3 class="footer-col__heading">Explore</h3><ul class="footer-col__links" role="list">
+            <li><a href="shop.html" class="footer-col__link">Shop All</a></li>
+            <li><a href="bundles.html" class="footer-col__link">Bundle Offers</a></li>
+            <li><a href="recipes.html" class="footer-col__link">Recipes</a></li>
+            <li><a href="about.html" class="footer-col__link">About</a></li>
+            <li><a href="contact.html" class="footer-col__link">Contact</a></li>
+          </ul></nav>
+          <div class="footer-col footer-contact"><h3 class="footer-col__heading">Get in Touch</h3>
+            <address><div class="footer-contact__item"><a href="mailto:currease@carilco.com" class="footer-contact__link">currease@carilco.com</a></div></address>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><div class="footer-bottom__inner">
+      <p class="footer-bottom__copy">&copy; <span id="footer-year">2024</span> Caril Co. Pvt. Ltd. All rights reserved.</p>
+      <p class="footer-bottom__credit">Crafted with love in Kochi 🌴</p>
+    </div></div></div>
+  </footer>
+
+  <!-- UI infrastructure -->
+  <div id="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+  <div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Dialog">
+    <div id="modal-box"></div>
+  </div>
+  <div id="cart-overlay"></div>
+  <div id="cart-sidebar" role="complementary" aria-label="Shopping cart"></div>
+
+  <!-- Plain scripts — no ES modules, works on file:// -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

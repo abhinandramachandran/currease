@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Currease by Caril Co. — Authentic Kerala curry bases, retort-processed for purity. No preservatives. Ready in 15 minutes. Shop chicken, beef, seafood, pork, mutton, duck and egg bases." />
+  <meta property="og:title" content="Currease by Caril Co. — Kerala Curry Bases" />
+  <meta property="og:description" content="Authentic Kerala curry bases, retorted for purity. No preservatives. Ready in 15 minutes." />
+  <meta property="og:type" content="website" />
+  <title>Currease by Caril Co. — Authentic Kerala Curry Bases</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="assets/images/ui/favicon.svg" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/cart.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+
+  <!-- Navbar (inlined — no fetch needed) -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="Currease — Home">
+        <div class="navbar__logo-mark">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" stroke="var(--gold)" stroke-width="1.5" fill="none" opacity="0.3"/>
+            <path d="M22 10.5C22 10.5 19.5 9 16 9C11.134 9 7 13.134 7 18C7 22.866 11.134 27 16 27C19.5 27 22 25.5 22 25.5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M16 14C16 14 14 15.5 14 17.5C14 19.433 15.343 21 16 21C16.657 21 18 19.433 18 17.5C18 16 17 14.5 17 14.5C17 14.5 17.5 16 16.5 17C15.9 17.6 15.5 18.2 16 19C16.5 18.2 16.1 17.6 15.5 17C16.2 16.3 16 14 16 14Z" fill="var(--gold)"/>
+          </svg>
+        </div>
+        <div class="navbar__logo-text">
+          <span class="navbar__logo-brand">Currease</span>
+          <span class="navbar__logo-sub">by Caril Co.</span>
+        </div>
+      </a>
+      <nav class="navbar__nav" role="navigation" aria-label="Main navigation">
+        <ul class="navbar__links" role="list">
+          <li><a href="index.html"     class="navbar__link" data-page="index">Home</a></li>
+          <li><a href="shop.html"      class="navbar__link" data-page="shop">Shop</a></li>
+          <li><a href="about.html"     class="navbar__link" data-page="about">About</a></li>
+          <li><a href="our-story.html" class="navbar__link" data-page="our-story">Our Story</a></li>
+          <li><a href="recipes.html"   class="navbar__link" data-page="recipes">Recipes</a></li>
+          <li><a href="bundles.html"   class="navbar__link" data-page="bundles">Bundles</a></li>
+          <li><a href="contact.html"   class="navbar__link" data-page="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="navbar__actions">
+        <button class="navbar__cart-btn" id="navbar-cart-btn" aria-label="Open cart (0 items)" aria-haspopup="true" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="navbar__cart-badge" id="cart-badge" aria-hidden="true">0</span>
+        </button>
+        <button class="navbar__hamburger" id="navbar-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Navigation menu" aria-modal="true" aria-hidden="true">
+    <div class="mobile-menu__header">
+      <a href="index.html" class="navbar__logo" aria-label="Currease — Home">
+        <div class="navbar__logo-mark">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" stroke="var(--gold)" stroke-width="1.5" fill="none" opacity="0.3"/>
+            <path d="M22 10.5C22 10.5 19.5 9 16 9C11.134 9 7 13.134 7 18C7 22.866 11.134 27 16 27C19.5 27 22 25.5 22 25.5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M16 14C16 14 14 15.5 14 17.5C14 19.433 15.343 21 16 21C16.657 21 18 19.433 18 17.5C18 16 17 14.5 17 14.5C17 14.5 17.5 16 16.5 17C15.9 17.6 15.5 18.2 16 19C16.5 18.2 16.1 17.6 15.5 17C16.2 16.3 16 14 16 14Z" fill="var(--gold)"/>
+          </svg>
+        </div>
+        <div class="navbar__logo-text"><span class="navbar__logo-brand">Currease</span><span class="navbar__logo-sub">by Caril Co.</span></div>
+      </a>
+      <button class="mobile-menu__close" id="mobile-menu-close" aria-label="Close navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu__nav" aria-label="Mobile navigation">
+      <ul class="mobile-menu__links" role="list">
+        <li><a href="index.html"     class="mobile-menu__link" data-page="index">Home</a></li>
+        <li><a href="shop.html"      class="mobile-menu__link" data-page="shop">Shop</a></li>
+        <li><a href="about.html"     class="mobile-menu__link" data-page="about">About</a></li>
+        <li><a href="our-story.html" class="mobile-menu__link" data-page="our-story">Our Story</a></li>
+        <li><a href="recipes.html"   class="mobile-menu__link" data-page="recipes">Recipes</a></li>
+        <li><a href="bundles.html"   class="mobile-menu__link" data-page="bundles">Bundles</a></li>
+        <li><a href="contact.html"   class="mobile-menu__link" data-page="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-menu__footer">
+      <p class="mobile-menu__tagline">It's Easy, It's Retorted, It's Currease.</p>
+      <a href="shop.html" class="btn btn-primary btn-sm mobile-menu__cta">Shop Now</a>
+    </div>
+  </div>
+  <div class="mobile-menu__backdrop" id="mobile-menu-backdrop" aria-hidden="true"></div>
+  <div class="navbar-spacer" aria-hidden="true"></div>
+
+  <main id="main-content" role="main">
+
+    <!-- ══════════════════════════════════════════════════════
+         § 1  HERO  (500 vh scroll-frame section)
+         ══════════════════════════════════════════════════════ -->
+    <section class="hero" id="hero" aria-label="Hero">
+
+      <!-- sticky wrapper — sticks for the full 500 vh scroll -->
+      <div class="hero__sticky-wrapper">
+
+        <!-- dark bg shown while frames load / on mobile -->
+        <div class="hero__bg-gradient" aria-hidden="true"></div>
+
+        <!-- scroll-frame canvas — filled by scrollFrames.js -->
+        <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+        <!-- Text content floats above canvas -->
+        <div class="container hero__container">
+          <div class="hero__content">
+            <p class="hero__eyebrow anim-word">Kerala, in a pouch.</p>
+
+            <h1 class="hero__headline">
+              <span class="hero__headline-line anim-word delay-1">Real flavour.</span>
+              <span class="hero__headline-line anim-word delay-2">Zero fuss.</span>
+              <span class="hero__headline-line hero__headline-gold anim-word delay-3">Currease.</span>
+            </h1>
+
+            <p class="hero__sub anim-word delay-4">
+              Authentic Kerala curry bases — retort-processed for purity,
+              shelf-stable for 18 months, ready in under&nbsp;15&nbsp;minutes.
+              No preservatives. No artificial colours. Just Kerala.
+            </p>
+
+            <div class="hero__actions anim-word delay-5">
+              <a href="shop.html" class="btn btn-primary btn-lg">
+                Shop Now
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </a>
+              <a href="our-story.html" class="btn btn-ghost btn-lg">Our Story</a>
+            </div>
+
+            <!-- Trust signals -->
+            <div class="hero__trust anim-word delay-6" aria-label="Brand values">
+              <div class="hero__trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Health</span>
+              </div>
+              <div class="hero__trust-sep" aria-hidden="true"></div>
+              <div class="hero__trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Hygiene</span>
+              </div>
+              <div class="hero__trust-sep" aria-hidden="true"></div>
+              <div class="hero__trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Happiness</span>
+              </div>
+            </div>
+          </div>
+          <!-- hero__visual (decorative rings) removed — canvas fills the space -->
+        </div>
+
+        <!-- Scroll cue -->
+        <div class="hero__scroll-cue" aria-hidden="true">
+          <span>Scroll</span>
+          <div class="hero__scroll-line"></div>
+        </div>
+
+      </div><!-- /.hero__sticky-wrapper -->
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         § 2  FEATURED PRODUCTS
+         ══════════════════════════════════════════════════════ -->
+    <section class="section featured" id="featured" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="eyebrow">Our bestsellers</span>
+          <h2 class="heading-1" id="featured-heading">Made for Kerala lovers</h2>
+          <div class="divider divider--center"></div>
+          <p>From a quick weeknight dinner to a festive feast — each pouch delivers the real thing.</p>
+        </div>
+
+        <div class="featured__grid" id="featured-grid" aria-label="Featured products">
+          <!-- Rendered by home.js -->
+        </div>
+
+        <div class="featured__cta reveal">
+          <a href="shop.html" class="btn btn-secondary btn-lg">
+            View All Products
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         § 3  3H VALUES
+         ══════════════════════════════════════════════════════ -->
+    <section class="section values" id="values" aria-labelledby="values-heading">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="eyebrow">Our promise</span>
+          <h2 class="heading-1" id="values-heading">The Three H's</h2>
+          <div class="divider divider--center"></div>
+          <p>Every Currease product is built on three non-negotiables.</p>
+        </div>
+
+        <div class="values__grid">
+          <!-- Health -->
+          <article class="values__card reveal reveal-delay-1">
+            <div class="values__card-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </div>
+            <h3 class="values__card-title">Health</h3>
+            <p class="values__card-text">
+              Zero artificial preservatives. Zero added colours. Our retort process locks in nutrition
+              naturally — just as Kerala intended. Every ingredient is listed, every claim is honest.
+            </p>
+            <ul class="values__card-list" aria-label="Health features">
+              <li>No artificial preservatives</li>
+              <li>No synthetic colours</li>
+              <li>Natural shelf stability via retort</li>
+              <li>Nutritionally honest labelling</li>
+            </ul>
+          </article>
+
+          <!-- Hygiene -->
+          <article class="values__card values__card--gold reveal reveal-delay-2">
+            <div class="values__card-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3 class="values__card-title">Hygiene</h3>
+            <p class="values__card-text">
+              Commercial retort processing eliminates all pathogens and spoilage organisms. Every pouch is
+              sealed in a food-grade laminate and pressure-tested before leaving our Kochi facility.
+            </p>
+            <ul class="values__card-list" aria-label="Hygiene features">
+              <li>FSSAI-compliant manufacturing</li>
+              <li>Retort sterilisation — pathogen-free</li>
+              <li>Food-grade laminate pouches</li>
+              <li>No cold-chain required</li>
+            </ul>
+          </article>
+
+          <!-- Happiness -->
+          <article class="values__card reveal reveal-delay-3">
+            <div class="values__card-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
+              </svg>
+            </div>
+            <h3 class="values__card-title">Happiness</h3>
+            <p class="values__card-text">
+              A meal that tastes like it took hours — in 15 minutes. For busy professionals, homesick
+              NRIs, and anyone who loves Kerala's food but not the prep time, Currease is happiness in a pouch.
+            </p>
+            <ul class="values__card-list" aria-label="Happiness features">
+              <li>Ready in under 15 minutes</li>
+              <li>Authentic Kerala recipes</li>
+              <li>18-month shelf life</li>
+              <li>Loved by NRIs worldwide</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         § 4  RETORT TECHNOLOGY
+         ══════════════════════════════════════════════════════ -->
+    <section class="section retort" id="retort" aria-labelledby="retort-heading">
+      <div class="container">
+        <div class="retort__inner">
+          <div class="retort__text reveal">
+            <span class="eyebrow">The science of taste</span>
+            <h2 class="heading-1" id="retort-heading">
+              What is retort<br>
+              <em class="text-gold">processing?</em>
+            </h2>
+            <div class="divider"></div>
+            <p>
+              Retort processing is the same technology NASA uses to keep astronaut food safe in space.
+              Food is hermetically sealed in a pouch, then subjected to high heat and pressure — destroying
+              every pathogen and spoilage organism without a single drop of preservative.
+            </p>
+            <p>
+              The result? A curry base that tastes freshly cooked, keeps for 18 months at room temperature,
+              and needs zero refrigeration until opened. Pure, safe, and unmistakably Kerala.
+            </p>
+          </div>
+
+          <div class="retort__steps reveal reveal-delay-2">
+            <ol class="retort__list" aria-label="Retort process steps">
+              <li class="retort__step">
+                <span class="retort__step-num" aria-hidden="true">01</span>
+                <div class="retort__step-body">
+                  <h4>Fresh Ingredient Sourcing</h4>
+                  <p>Spices, onions, coconut oil and produce sourced fresh from Kerala's markets daily.</p>
+                </div>
+              </li>
+              <li class="retort__step">
+                <span class="retort__step-num" aria-hidden="true">02</span>
+                <div class="retort__step-body">
+                  <h4>Traditional Cooking</h4>
+                  <p>Curry bases are cooked the traditional way — slow, patient, and in the right sequence of spices.</p>
+                </div>
+              </li>
+              <li class="retort__step">
+                <span class="retort__step-num" aria-hidden="true">03</span>
+                <div class="retort__step-body">
+                  <h4>Hot-Fill &amp; Hermetic Seal</h4>
+                  <p>The hot base is filled into food-grade laminate pouches and hermetically sealed while still cooking-hot.</p>
+                </div>
+              </li>
+              <li class="retort__step">
+                <span class="retort__step-num" aria-hidden="true">04</span>
+                <div class="retort__step-body">
+                  <h4>Pressure-Heat Sterilisation</h4>
+                  <p>Sealed pouches enter a retort chamber. High pressure and 121 °C heat destroy all pathogens — no preservatives needed.</p>
+                </div>
+              </li>
+              <li class="retort__step">
+                <span class="retort__step-num" aria-hidden="true">05</span>
+                <div class="retort__step-body">
+                  <h4>Quality Check &amp; Dispatch</h4>
+                  <p>Each batch is pressure-tested and lab-certified before leaving Kochi. 18-month shelf life, guaranteed.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         § 5  STATS
+         ══════════════════════════════════════════════════════ -->
+    <section class="stats" id="stats" aria-labelledby="stats-heading">
+      <div class="container">
+        <h2 class="sr-only" id="stats-heading">Currease by the numbers</h2>
+        <div class="stats__grid">
+          <div class="stats__item reveal reveal-delay-1">
+            <span class="stats__number" data-counter data-target="15" data-suffix="+" aria-label="More than 15 products">15+</span>
+            <span class="stats__label">Curry Bases</span>
+          </div>
+          <div class="stats__item reveal reveal-delay-2">
+            <span class="stats__number" data-counter data-target="18" data-suffix=" mo" aria-label="18 month shelf life">18 mo</span>
+            <span class="stats__label">Shelf Life</span>
+          </div>
+          <div class="stats__item reveal reveal-delay-3">
+            <span class="stats__number" data-counter data-target="15" data-suffix=" min" aria-label="Ready in 15 minutes">15 min</span>
+            <span class="stats__label">Meal Ready</span>
+          </div>
+          <div class="stats__item reveal reveal-delay-4">
+            <span class="stats__number" data-counter data-target="0" data-suffix="" aria-label="Zero preservatives">0</span>
+            <span class="stats__label">Preservatives</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         § 6  CTA BANNER
+         ══════════════════════════════════════════════════════ -->
+    <section class="cta-banner" id="cta-banner" aria-label="Shop call to action">
+      <div class="cta-banner__bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="cta-banner__inner reveal">
+          <span class="eyebrow">Ready to eat Kerala?</span>
+          <h2 class="cta-banner__heading">
+            Stock your pantry.<br>
+            <em>Feed your soul.</em>
+          </h2>
+          <p class="cta-banner__sub">
+            Free delivery above ₹999. Ships across India. NRI orders welcome.
+          </p>
+          <div class="cta-banner__actions">
+            <a href="shop.html" class="btn btn-primary btn-lg">Shop Now</a>
+            <a href="bundles.html" class="btn btn-secondary btn-lg">See Bundle Deals</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (inlined — no fetch needed) -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-cta">
+      <div class="container">
+        <div class="footer-cta__inner">
+          <div class="footer-cta__text">
+            <span class="eyebrow">Stock up today</span>
+            <h2 class="footer-cta__heading">Kerala in every pouch. <em>Currease.</em></h2>
+            <p>No fuss. No preservatives. No compromise on flavour.</p>
+          </div>
+          <div class="footer-cta__actions">
+            <a href="shop.html" class="btn btn-primary btn-lg">Shop All Products</a>
+            <a href="bundles.html" class="btn btn-secondary btn-lg">View Bundles</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-brand__logo" aria-label="Currease — Home">
+              <div class="footer-brand__logo-mark">
+                <svg width="36" height="36" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <circle cx="16" cy="16" r="15" stroke="var(--gold)" stroke-width="1.5" fill="none" opacity="0.3"/>
+                  <path d="M22 10.5C22 10.5 19.5 9 16 9C11.134 9 7 13.134 7 18C7 22.866 11.134 27 16 27C19.5 27 22 25.5 22 25.5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" fill="none"/>
+                  <path d="M16 14C16 14 14 15.5 14 17.5C14 19.433 15.343 21 16 21C16.657 21 18 19.433 18 17.5C18 16 17 14.5 17 14.5C17 14.5 17.5 16 16.5 17C15.9 17.6 15.5 18.2 16 19C16.5 18.2 16.1 17.6 15.5 17C16.2 16.3 16 14 16 14Z" fill="var(--gold)"/>
+                </svg>
+              </div>
+              <div class="footer-brand__logo-text">
+                <span class="footer-brand__name">Currease</span>
+                <span class="footer-brand__sub">by Caril Co.</span>
+              </div>
+            </a>
+            <p class="footer-brand__tagline">"It's Easy, It's Retorted,<br>It's Currease."</p>
+            <p class="footer-brand__desc">Authentic Kerala curry bases. Retort-processed for purity. Made in Kochi with zero artificial preservatives.</p>
+          </div>
+          <nav class="footer-col" aria-label="Explore pages">
+            <h3 class="footer-col__heading">Explore</h3>
+            <ul class="footer-col__links" role="list">
+              <li><a href="shop.html"      class="footer-col__link">Shop All</a></li>
+              <li><a href="bundles.html"   class="footer-col__link">Bundle Offers</a></li>
+              <li><a href="recipes.html"   class="footer-col__link">Recipes</a></li>
+              <li><a href="about.html"     class="footer-col__link">About Currease</a></li>
+              <li><a href="our-story.html" class="footer-col__link">Our Story</a></li>
+              <li><a href="contact.html"   class="footer-col__link">Contact Us</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Product categories">
+            <h3 class="footer-col__heading">Products</h3>
+            <ul class="footer-col__links" role="list">
+              <li><a href="shop.html?category=chicken" class="footer-col__link">Chicken Bases</a></li>
+              <li><a href="shop.html?category=beef"    class="footer-col__link">Beef Bases</a></li>
+              <li><a href="shop.html?category=seafood" class="footer-col__link">Seafood Bases</a></li>
+              <li><a href="shop.html?category=pork"    class="footer-col__link">Pork Bases</a></li>
+              <li><a href="shop.html?category=mutton"  class="footer-col__link">Mutton Bases</a></li>
+              <li><a href="shop.html?category=duck"    class="footer-col__link">Duck Bases</a></li>
+            </ul>
+          </nav>
+          <div class="footer-col footer-contact">
+            <h3 class="footer-col__heading">Get in Touch</h3>
+            <address class="footer-address">
+              <div class="footer-contact__item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Plot 4, GS Business Park,<br>HMT Road, North Kalamassery,<br>Kochi, Kerala 683 563</span>
+              </div>
+              <div class="footer-contact__item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <a href="mailto:currease@carilco.com" class="footer-contact__link">currease@carilco.com</a>
+              </div>
+            </address>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom__inner">
+          <p class="footer-bottom__copy">&copy; <span id="footer-year">2024</span> Caril Co. Pvt. Ltd. All rights reserved.</p>
+          <p class="footer-bottom__credit">Crafted with love in Kochi 🌴</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- UI infrastructure -->
+  <div id="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+  <div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Dialog">
+    <div id="modal-box"></div>
+  </div>
+  <div id="cart-overlay"></div>
+  <div id="cart-sidebar" role="complementary" aria-label="Shopping cart"></div>
+
+  <!-- Plain scripts — load order matters, no ES modules, works on file:// -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/scrollFrames.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

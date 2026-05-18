@@ -1,0 +1,93 @@
+<!-- ============================================================
+     CURREASE — PAGE SHELL REFERENCE
+     _page-shell.html
+     This is the EXACT boilerplate every page uses.
+     Session 3+ will extend this for each specific page.
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Currease by Caril Co. — Authentic Kerala curry bases, retorted for purity." />
+  <title>Page Title | Currease by Caril Co.</title>
+
+  <!-- Preconnect fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- CSS — load order matters -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <!-- page-specific CSS here e.g. css/home.css -->
+
+  <!-- Favicon (placeholder) -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/ui/favicon.svg" />
+</head>
+<body>
+
+  <!-- Navbar injects here (fetched from components/navbar.html) -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Spacer so content clears the fixed navbar -->
+  <div class="navbar-spacer" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PAGE CONTENT GOES HERE
+       ═══════════════════════════════════════════════════════ -->
+  <main id="main-content" role="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Page Section</span>
+        <h1 class="heading-1">Page Heading</h1>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer injects here (fetched from components/footer.html) -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Toast container (ui.js injects if missing) -->
+  <div id="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <!-- Modal overlay (ui.js injects if missing) -->
+  <div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Dialog">
+    <div id="modal-box"></div>
+  </div>
+
+  <!-- Cart sidebar + overlay (ui.js injects if missing) -->
+  <div id="cart-overlay"></div>
+  <div id="cart-sidebar" role="complementary" aria-label="Shopping cart"></div>
+
+  <!-- ── JS (ES modules) ──────────────────────────────────── -->
+  <script type="module">
+    // 1. Load navbar
+    import { loadNavbar } from './js/navbar.js';
+
+    // 2. Load footer
+    async function loadFooter() {
+      try {
+        const res  = await fetch('components/footer.html');
+        const html = await res.text();
+        const el   = document.getElementById('footer-placeholder');
+        if (el) el.outerHTML = html;
+      } catch (e) {
+        console.error('Footer load failed:', e);
+      }
+    }
+
+    // 3. Init scroll reveals and counters (ui helpers)
+    import { initScrollReveal, initCounters } from './js/ui.js';
+
+    // 4. Page-specific JS (e.g. home.js)
+    // import './js/home.js';
+
+    // Run
+    await Promise.all([loadNavbar(), loadFooter()]);
+    initScrollReveal();
+    initCounters();
+  </script>
+
+</body>
+</html>
